@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Al Oukhowa — Association de Solidarité | Maroc</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --g900: #0a2e1a;
+  --g800: #144d2c;
+  --g700: #1e6e3d;
+  --g600: #2a8f52;
+  --g500: #35b366;
+  --g400: #5fc98a;
+  --g100: #d4f0df;
+  --g50:  #eaf7f0;
+  --gold: #c48f00;
+  --gold-l: #e8c84a;
+  --cream: #faf9f7;
+  --gray6: #4a4a46;
+  --gray4: #8a8a84;
+  --gray2: #d5d4cf;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: #1a1a18; overflow-x: hidden; }
+
+/* ── TOPBAR ── */
+.topbar {
+  background: var(--g900);
+  color: var(--g400);
+  text-align: center;
+  padding: 8px 20px;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+}
+.topbar span { color: var(--gold-l); font-weight: 600; }
+
+/* ── NAV ── */
+nav {
+  position: sticky; top: 0; z-index: 100;
+  background: rgba(250,249,247,0.96);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--gray2);
+  padding: 0 40px;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 64px;
+}
+.nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+.nav-logo-icon { width: 36px; height: 36px; }
+.nav-logo-text { font-family: 'Playfair Display', serif; font-size: 18px; color: var(--g800); font-weight: 700; }
+.nav-logo-sub { font-size: 10px; color: var(--gray4); letter-spacing: 0.12em; text-transform: uppercase; }
+.nav-links { display: flex; gap: 32px; align-items: center; }
+.nav-links a { text-decoration: none; color: var(--gray6); font-size: 14px; font-weight: 500; transition: color .2s; }
+.nav-links a:hover { color: var(--g700); }
+.nav-cta {
+  background: var(--g700); color: #fff !important;
+  padding: 9px 22px; border-radius: 8px; font-size: 13px !important;
+  font-weight: 600 !important; transition: background .2s !important;
+}
+.nav-cta:hover { background: var(--g600) !important; color: #fff !important; }
+
+/* ── HERO ── */
+.hero {
+  min-height: 92vh;
+  background: var(--g800);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center;
+  position: relative; overflow: hidden;
+  padding: 80px 40px;
+}
+.hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 60% 60% at 80% 20%, rgba(47,143,82,0.35) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 40% at 10% 80%, rgba(10,46,26,0.6) 0%, transparent 60%);
+}
+.hero-badge {
+  position: relative;
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(95,201,138,0.15); border: 1px solid rgba(95,201,138,0.3);
+  color: var(--g400); padding: 6px 16px; border-radius: 20px;
+  font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase;
+  margin-bottom: 28px;
+  animation: fadeUp .8s ease both;
+}
+.hero-badge-dot { width: 6px; height: 6px; background: var(--g400); border-radius: 50%; }
+.hero-title {
+  position: relative;
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(48px, 8vw, 88px);
+  font-weight: 900;
+  color: #fff;
+  line-height: 1.05;
+  max-width: 800px;
+  margin-bottom: 12px;
+  animation: fadeUp .8s .15s ease both;
+}
+.hero-title-ar {
+  position: relative;
+  font-size: clamp(24px, 4vw, 40px);
+  color: var(--g400);
+  font-weight: 300;
+  letter-spacing: 0.06em;
+  margin-bottom: 28px;
+  animation: fadeUp .8s .25s ease both;
+  direction: rtl;
+}
+.hero-sub {
+  position: relative;
+  font-size: 17px; color: rgba(255,255,255,0.7);
+  max-width: 520px; line-height: 1.7;
+  margin-bottom: 44px;
+  animation: fadeUp .8s .35s ease both;
+}
+.hero-actions {
+  position: relative;
+  display: flex; gap: 14px; flex-wrap: wrap; justify-content: center;
+  animation: fadeUp .8s .45s ease both;
+}
+.btn-hero {
+  padding: 14px 32px; border-radius: 10px; font-size: 15px; font-weight: 600;
+  text-decoration: none; transition: all .2s;
+}
+.btn-hero-primary { background: var(--gold); color: #fff; }
+.btn-hero-primary:hover { background: #a87900; transform: translateY(-1px); }
+.btn-hero-secondary { background: rgba(255,255,255,0.1); color: #fff; border: 1px solid rgba(255,255,255,0.2); }
+.btn-hero-secondary:hover { background: rgba(255,255,255,0.18); transform: translateY(-1px); }
+
+/* Decorative circles */
+.hero-deco {
+  position: absolute; border-radius: 50%;
+  pointer-events: none;
+}
+.hero-deco-1 { width: 400px; height: 400px; border: 1px solid rgba(95,201,138,0.12); top: -80px; right: -80px; }
+.hero-deco-2 { width: 280px; height: 280px; border: 1px solid rgba(95,201,138,0.08); top: -20px; right: -20px; }
+.hero-deco-3 { width: 200px; height: 200px; background: rgba(196,143,0,0.08); bottom: 60px; left: -60px; }
+
+/* Stats strip */
+.stats-strip {
+  background: #fff;
+  border-bottom: 1px solid var(--gray2);
+  display: flex; justify-content: center;
+  padding: 0 40px;
+}
+.stats-strip-inner {
+  display: flex; gap: 0;
+  width: 100%; max-width: 900px;
+}
+.stat-item {
+  flex: 1; text-align: center;
+  padding: 28px 20px;
+  border-right: 1px solid var(--gray2);
+}
+.stat-item:last-child { border-right: none; }
+.stat-num { font-family: 'Playfair Display', serif; font-size: 36px; font-weight: 700; color: var(--g700); }
+.stat-label { font-size: 12px; color: var(--gray4); margin-top: 4px; letter-spacing: 0.06em; }
+
+/* ── SECTIONS ── */
+section { padding: 90px 40px; }
+.container { max-width: 1100px; margin: 0 auto; }
+.section-tag { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--g600); font-weight: 600; margin-bottom: 12px; }
+.section-title { font-family: 'Playfair Display', serif; font-size: clamp(30px, 4vw, 46px); font-weight: 700; line-height: 1.2; margin-bottom: 18px; }
+.section-desc { font-size: 16px; color: var(--gray6); line-height: 1.75; max-width: 580px; }
+
+/* ── ABOUT ── */
+.about { background: #fff; }
+.about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+.about-visual {
+  background: var(--g50);
+  border-radius: 20px;
+  padding: 48px;
+  display: flex; flex-direction: column; gap: 20px;
+  position: relative; overflow: hidden;
+}
+.about-visual::before {
+  content: '';
+  position: absolute; top: -30px; right: -30px;
+  width: 120px; height: 120px;
+  background: var(--g100); border-radius: 50%;
+}
+.about-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 18px 20px;
+  display: flex; align-items: flex-start; gap: 14px;
+  position: relative;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+}
+.about-card-icon {
+  width: 42px; height: 42px; border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; font-size: 18px;
+}
+.about-card-title { font-size: 14px; font-weight: 600; margin-bottom: 3px; }
+.about-card-desc { font-size: 12px; color: var(--gray4); line-height: 1.5; }
+.about-list { list-style: none; margin-top: 28px; display: flex; flex-direction: column; gap: 14px; }
+.about-list li { display: flex; align-items: flex-start; gap: 12px; font-size: 15px; line-height: 1.6; color: var(--gray6); }
+.about-list li::before { content: ''; width: 6px; height: 6px; background: var(--g500); border-radius: 50%; flex-shrink: 0; margin-top: 8px; }
+
+/* ── MISSIONS ── */
+.missions { background: var(--cream); }
+.missions-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 52px; }
+.mission-card {
+  background: #fff;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--gray2);
+  transition: transform .2s, box-shadow .2s;
+}
+.mission-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(0,0,0,0.1); }
+.mission-card-top { height: 8px; }
+.mission-card-body { padding: 28px; }
+.mission-card-icon { font-size: 28px; margin-bottom: 16px; }
+.mission-card-title { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; margin-bottom: 10px; }
+.mission-card-desc { font-size: 14px; color: var(--gray6); line-height: 1.65; }
+.mission-tag {
+  display: inline-block;
+  background: var(--g50); color: var(--g700);
+  padding: 3px 10px; border-radius: 20px;
+  font-size: 11px; font-weight: 600; margin-top: 16px;
+}
+
+/* ── ACTIONS ── */
+.actions { background: var(--g800); color: #fff; }
+.actions .section-tag { color: var(--g400); }
+.actions .section-title { color: #fff; }
+.actions .section-desc { color: rgba(255,255,255,0.65); }
+.actions-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 52px; }
+.action-card {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 16px; padding: 32px;
+  transition: background .2s;
+}
+.action-card:hover { background: rgba(255,255,255,0.09); }
+.action-card-num { font-family: 'Playfair Display', serif; font-size: 42px; font-weight: 900; color: var(--g400); opacity: 0.5; margin-bottom: 16px; }
+.action-card-title { font-size: 18px; font-weight: 600; margin-bottom: 10px; }
+.action-card-desc { font-size: 14px; color: rgba(255,255,255,0.55); line-height: 1.65; }
+
+/* ── PROGRESS ── */
+.progress-section { background: #fff; }
+.progress-wrap { background: var(--g50); border-radius: 20px; padding: 40px; margin-top: 40px; }
+.progress-label { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.progress-name { font-weight: 600; font-size: 15px; }
+.progress-pct { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; color: var(--g700); }
+.progress-bar { height: 10px; background: var(--g100); border-radius: 20px; overflow: hidden; margin-bottom: 28px; }
+.progress-fill { height: 100%; background: linear-gradient(90deg, var(--g700), var(--g500)); border-radius: 20px; transition: width 1s ease; }
+.in-progress-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(232,200,74,0.15); border: 1px solid rgba(232,200,74,0.4);
+  color: var(--gold); padding: 5px 14px; border-radius: 20px;
+  font-size: 11px; font-weight: 600; letter-spacing: 0.06em;
+}
+.in-progress-dot { width: 6px; height: 6px; background: var(--gold); border-radius: 50%; animation: pulse 1.5s infinite; }
+
+/* ── DONATION ── */
+.donation { background: var(--cream); }
+.donation-box {
+  background: var(--g700); border-radius: 24px;
+  padding: 60px; text-align: center; color: #fff;
+  position: relative; overflow: hidden;
+  max-width: 700px; margin: 0 auto;
+}
+.donation-box::before {
+  content: '';
+  position: absolute; top: -60px; right: -60px;
+  width: 240px; height: 240px;
+  background: rgba(255,255,255,0.05); border-radius: 50%;
+}
+.donation-box-title { font-family: 'Playfair Display', serif; font-size: 36px; font-weight: 700; margin-bottom: 14px; position: relative; }
+.donation-box-sub { color: rgba(255,255,255,0.7); font-size: 16px; line-height: 1.7; margin-bottom: 36px; position: relative; }
+.donation-box-ar { font-size: 20px; color: var(--g400); margin-bottom: 36px; position: relative; direction: rtl; }
+.btn-donate { background: var(--gold); color: #fff; padding: 16px 40px; border-radius: 12px; font-size: 16px; font-weight: 700; text-decoration: none; display: inline-block; position: relative; transition: all .2s; }
+.btn-donate:hover { background: #a87900; transform: translateY(-2px); }
+
+/* ── CONTACT ── */
+.contact { background: #fff; }
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; margin-top: 40px; align-items: start; }
+.contact-info { display: flex; flex-direction: column; gap: 20px; }
+.contact-item { display: flex; align-items: flex-start; gap: 16px; }
+.contact-icon { width: 44px; height: 44px; background: var(--g50); border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+.contact-label { font-size: 11px; color: var(--gray4); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 3px; }
+.contact-val { font-size: 15px; font-weight: 500; }
+.contact-form { display: flex; flex-direction: column; gap: 14px; }
+.contact-form input, .contact-form textarea {
+  width: 100%; padding: 12px 16px;
+  border: 1px solid var(--gray2); border-radius: 8px;
+  font-size: 14px; font-family: inherit;
+  background: var(--cream);
+  transition: border-color .2s;
+  outline: none;
+}
+.contact-form input:focus, .contact-form textarea:focus { border-color: var(--g500); }
+.contact-form textarea { min-height: 120px; resize: vertical; }
+.contact-form button {
+  background: var(--g700); color: #fff;
+  padding: 13px; border: none; border-radius: 8px;
+  font-size: 14px; font-weight: 600; cursor: pointer;
+  font-family: inherit; transition: background .2s;
+}
+.contact-form button:hover { background: var(--g600); }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--g900); color: rgba(255,255,255,0.55);
+  padding: 48px 40px 28px;
+}
+.footer-inner { max-width: 1100px; margin: 0 auto; }
+.footer-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 36px; }
+.footer-logo { font-family: 'Playfair Display', serif; font-size: 20px; color: #fff; font-weight: 700; margin-bottom: 8px; }
+.footer-logo-ar { font-size: 16px; color: var(--g400); direction: rtl; }
+.footer-links { display: flex; gap: 24px; }
+.footer-links a { text-decoration: none; color: rgba(255,255,255,0.5); font-size: 13px; transition: color .2s; }
+.footer-links a:hover { color: var(--g400); }
+.footer-bottom { border-top: 1px solid rgba(255,255,255,0.08); padding-top: 20px; display: flex; justify-content: space-between; font-size: 12px; }
+.footer-credit { color: var(--gold-l); }
+
+/* ── WIP BANNER ── */
+.wip-banner {
+  background: linear-gradient(135deg, #1a1a18, #2a2a26);
+  border: 1px solid rgba(232,200,74,0.3);
+  border-radius: 16px; padding: 20px 28px;
+  display: flex; align-items: center; gap: 16px;
+  margin: 40px 0; max-width: 700px;
+}
+.wip-icon { font-size: 24px; }
+.wip-title { font-size: 14px; font-weight: 600; color: var(--gold-l); margin-bottom: 4px; }
+.wip-desc { font-size: 12px; color: rgba(255,255,255,0.5); line-height: 1.5; }
+
+/* ── GALLERY placeholder ── */
+.gallery { background: var(--g50); }
+.gallery-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; margin-top: 40px; }
+.gallery-item {
+  aspect-ratio: 1; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 28px; color: rgba(255,255,255,0.6);
+  transition: transform .2s;
+}
+.gallery-item:hover { transform: scale(1.03); }
+.gallery-item-placeholder {
+  background: var(--g100);
+  border: 2px dashed var(--g300, #8dd4b0);
+  color: var(--g600);
+  font-size: 13px;
+  text-align: center;
+  padding: 20px;
+  line-height: 1.5;
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes pulse {
+  0%,100% { opacity: 1; } 50% { opacity: 0.4; }
+}
+
+/* ── RESPONSIVE hints ── */
+@media (max-width: 768px) {
+  nav { padding: 0 20px; }
+  .nav-links { display: none; }
+  section { padding: 60px 20px; }
+  .about-grid, .actions-grid, .contact-grid { grid-template-columns: 1fr; }
+  .missions-grid { grid-template-columns: 1fr; }
+  .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+  .stats-strip-inner { flex-wrap: wrap; }
+}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+  Association de solidarité — Salé, Maroc &nbsp;·&nbsp; <span>Site en cours de finalisation</span> &nbsp;·&nbsp; 70h de mission solidaire EMLV
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <svg class="nav-logo-icon" viewBox="0 0 36 36" fill="none">
+      <circle cx="13" cy="12" r="7" fill="#1e6e3d"/>
+      <rect x="6" y="21" width="14" height="12" rx="7" fill="#1e6e3d"/>
+      <circle cx="24" cy="12" r="7" fill="#5fc98a"/>
+      <rect x="17" y="21" width="14" height="12" rx="7" fill="#5fc98a"/>
+      <path d="M17 26 Q18.5 21 20 26" stroke="#e8c84a" stroke-width="2" fill="none" stroke-linecap="round"/>
+    </svg>
+    <div>
+      <div class="nav-logo-text">Al Oukhowa</div>
+      <div class="nav-logo-sub">الأخوة</div>
+    </div>
+  </a>
+  <div class="nav-links">
+    <a href="#about">L'association</a>
+    <a href="#missions">Missions</a>
+    <a href="#actions">Actions</a>
+    <a href="#galerie">Galerie</a>
+    <a href="#contact">Contact</a>
+    <a href="#don" class="nav-cta">Faire un don</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-deco hero-deco-1"></div>
+  <div class="hero-deco hero-deco-2"></div>
+  <div class="hero-deco hero-deco-3"></div>
+  <div class="hero-badge"><div class="hero-badge-dot"></div> Association solidaire · Salé, Maroc</div>
+  <h1 class="hero-title">Ensemble pour<br>chaque enfant</h1>
+  <p class="hero-title-ar">معاً من أجل كل طفل</p>
+  <p class="hero-sub">Al Oukhowa accueille et accompagne les enfants orphelins à travers une crèche dédiée et des actions solidaires continues.</p>
+  <div class="hero-actions">
+    <a href="#don" class="btn-hero btn-hero-primary">Faire un don</a>
+    <a href="#about" class="btn-hero btn-hero-secondary">Découvrir l'association</a>
+  </div>
+</div>
+
+<!-- STATS -->
+<div class="stats-strip">
+  <div class="stats-strip-inner">
+    <div class="stat-item">
+      <div class="stat-num">+40</div>
+      <div class="stat-label">Enfants accueillis</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">5</div>
+      <div class="stat-label">Années d'action</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">3</div>
+      <div class="stat-label">Programmes actifs</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">100%</div>
+      <div class="stat-label">Bénévolat</div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div>
+        <div class="section-tag">Notre association</div>
+        <h2 class="section-title">Une maison pour ceux qui en ont besoin</h2>
+        <p class="section-desc">L'Association Al Oukhowa est une organisation à vocation sociale basée à Salé, dont la mission principale est de venir en aide aux enfants orphelins et aux personnes en situation de précarité.</p>
+        <ul class="about-list">
+          <li>Une crèche dédiée aux orphelins offrant un cadre stable, sécurisé et bienveillant</li>
+          <li>Des actions solidaires régulières : distribution de nourriture, de vêtements et d'aide matérielle</li>
+          <li>Un engagement communautaire ancré dans les valeurs de fraternité et d'espoir</li>
+          <li>Un réseau de bénévoles engagés au quotidien pour la cause</li>
+        </ul>
+      </div>
+      <div class="about-visual">
+        <div class="about-card">
+          <div class="about-card-icon" style="background:#eaf7f0;">🏠</div>
+          <div>
+            <div class="about-card-title">Crèche Al Oukhowa</div>
+            <div class="about-card-desc">Accueil d'enfants orphelins de 0 à 6 ans dans un environnement sécurisé et bienveillant, avec un suivi éducatif adapté.</div>
+          </div>
+        </div>
+        <div class="about-card">
+          <div class="about-card-icon" style="background:#faf3d0;">🤝</div>
+          <div>
+            <div class="about-card-title">Actions solidaires</div>
+            <div class="about-card-desc">Distribution de nourriture, vêtements et produits de première nécessité aux familles en situation précaire de Salé.</div>
+          </div>
+        </div>
+        <div class="about-card">
+          <div class="about-card-icon" style="background:#eaf7f0;">💚</div>
+          <div>
+            <div class="about-card-title">Valeurs fondatrices</div>
+            <div class="about-card-desc">Fraternité, solidarité et espoir — الأخوة والتضامن والأمل — au cœur de chaque action menée.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MISSIONS -->
+<section class="missions" id="missions">
+  <div class="container">
+    <div class="section-tag">Ce que nous faisons</div>
+    <h2 class="section-title">Nos programmes</h2>
+    <p class="section-desc">Chaque programme est pensé pour répondre à un besoin concret et immédiat des enfants et familles que nous accompagnons.</p>
+    <div class="missions-grid">
+      <div class="mission-card">
+        <div class="mission-card-top" style="background:var(--g500);"></div>
+        <div class="mission-card-body">
+          <div class="mission-card-icon">👶</div>
+          <h3 class="mission-card-title">Crèche & accueil</h3>
+          <p class="mission-card-desc">Accueil quotidien des enfants orphelins avec des activités éducatives, repas équilibrés et suivi médical régulier.</p>
+          <span class="mission-tag">Programme continu</span>
+        </div>
+      </div>
+      <div class="mission-card">
+        <div class="mission-card-top" style="background:var(--gold);"></div>
+        <div class="mission-card-body">
+          <div class="mission-card-icon">🥗</div>
+          <h3 class="mission-card-title">Distribution alimentaire</h3>
+          <p class="mission-card-desc">Distribution hebdomadaire de paniers alimentaires aux familles défavorisées identifiées dans notre réseau local.</p>
+          <span class="mission-tag" style="background:var(--gold-l) !important;color:#8a6300 !important;">Hebdomadaire</span>
+        </div>
+      </div>
+      <div class="mission-card">
+        <div class="mission-card-top" style="background:var(--g600);"></div>
+        <div class="mission-card-body">
+          <div class="mission-card-icon">👕</div>
+          <h3 class="mission-card-title">Aide vestimentaire</h3>
+          <p class="mission-card-desc">Collecte et redistribution de vêtements en bon état pour les familles en difficulté, particulièrement avant les saisons.</p>
+          <span class="mission-tag">Trimestriel</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACTIONS -->
+<section class="actions" id="actions">
+  <div class="container">
+    <div class="section-tag">Notre approche</div>
+    <h2 class="section-title">Comment nous agissons</h2>
+    <p class="section-desc">Chaque action s'inscrit dans une démarche structurée visant un impact réel et durable sur les bénéficiaires.</p>
+    <div class="actions-grid">
+      <div class="action-card">
+        <div class="action-card-num">01</div>
+        <h3 class="action-card-title">Identification des besoins</h3>
+        <p class="action-card-desc">Nos bénévoles assurent un suivi régulier du terrain pour identifier les familles et enfants ayant besoin d'un soutien urgent.</p>
+      </div>
+      <div class="action-card">
+        <div class="action-card-num">02</div>
+        <h3 class="action-card-title">Accueil & accompagnement</h3>
+        <p class="action-card-desc">Chaque enfant accueilli bénéficie d'un programme personnalisé avec des activités adaptées à son âge et à ses besoins.</p>
+      </div>
+      <div class="action-card">
+        <div class="action-card-num">03</div>
+        <h3 class="action-card-title">Collecte & redistribution</h3>
+        <p class="action-card-desc">Les dons matériels et financiers sont gérés avec transparence et redistribués directement aux bénéficiaires identifiés.</p>
+      </div>
+      <div class="action-card">
+        <div class="action-card-num">04</div>
+        <h3 class="action-card-title">Suivi & amélioration</h3>
+        <p class="action-card-desc">Un bilan régulier est réalisé pour mesurer l'impact de nos actions et améliorer en continu notre accompagnement.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AVANCEMENT -->
+<section class="progress-section" id="avancement">
+  <div class="container">
+    <div class="section-tag">Développement en cours</div>
+    <h2 class="section-title">État d'avancement du projet digital</h2>
+    <p class="section-desc">Ce site internet est en cours de finalisation dans le cadre d'une mission solidaire EMLV. Voici l'état actuel du développement.</p>
+
+    <div class="wip-banner" style="margin-top:40px;">
+      <div class="wip-icon">🚧</div>
+      <div>
+        <div class="wip-title">Site en cours de développement — Avril 2026</div>
+        <div class="wip-desc">Certaines sections sont encore en construction (galerie photo, système de dons en ligne, espace bénévoles). La mise en ligne complète est prévue pour le 30 avril 2026.</div>
+      </div>
+    </div>
+
+    <div class="progress-wrap">
+      <div style="margin-bottom:32px;">
+        <span class="in-progress-badge"><div class="in-progress-dot"></div> En cours · 17 avril 2026</span>
+      </div>
+
+      <div class="progress-label"><span class="progress-name">Design System & Identité visuelle</span><span class="progress-pct">100%</span></div>
+      <div class="progress-bar"><div class="progress-fill" style="width:100%;"></div></div>
+
+      <div class="progress-label"><span class="progress-name">Pages principales (Accueil, À propos, Missions)</span><span class="progress-pct">90%</span></div>
+      <div class="progress-bar"><div class="progress-fill" style="width:90%;"></div></div>
+
+      <div class="progress-label"><span class="progress-name">Galerie photo & témoignages</span><span class="progress-pct">35%</span></div>
+      <div class="progress-bar"><div class="progress-fill" style="width:35%;"></div></div>
+
+      <div class="progress-label"><span class="progress-name">Système de don en ligne</span><span class="progress-pct">20%</span></div>
+      <div class="progress-bar"><div class="progress-fill" style="width:20%;"></div></div>
+
+      <div class="progress-label"><span class="progress-name">Formulaire de contact & back-end</span><span class="progress-pct">60%</span></div>
+      <div class="progress-bar"><div class="progress-fill" style="width:60%;background: linear-gradient(90deg,var(--g700),var(--g500));"></div></div>
+
+      <div class="progress-label"><span class="progress-name">Optimisation mobile & SEO</span><span class="progress-pct">45%</span></div>
+      <div class="progress-bar"><div class="progress-fill" style="width:45%;"></div></div>
+
+      <p style="font-size:13px;color:var(--gray4);margin-top:8px;">Prochaines étapes : finalisation galerie · intégration paiement · tests cross-device · mise en ligne</p>
+    </div>
+  </div>
+</section>
+
+<!-- GALERIE -->
+<section class="gallery" id="galerie">
+  <div class="container">
+    <div class="section-tag">Galerie</div>
+    <h2 class="section-title">Nos moments</h2>
+    <p class="section-desc">Aperçu de la vie de l'association — <em>section en cours de complétion avec les photos de l'équipe.</em></p>
+    <div class="gallery-grid">
+      <div class="gallery-item" style="background:var(--g100);">
+        <div class="gallery-item-placeholder">📸<br>Photo à venir<br><small>Crèche</small></div>
+      </div>
+      <div class="gallery-item" style="background:var(--g50);">
+        <div class="gallery-item-placeholder">📸<br>Photo à venir<br><small>Distribution</small></div>
+      </div>
+      <div class="gallery-item" style="background:var(--g100);">
+        <div class="gallery-item-placeholder">📸<br>Photo à venir<br><small>Équipe</small></div>
+      </div>
+      <div class="gallery-item" style="background:var(--g50);">
+        <div class="gallery-item-placeholder">📸<br>Photo à venir<br><small>Événements</small></div>
+      </div>
+      <div class="gallery-item" style="background:var(--gold-l,#e8c84a);opacity:0.3;">
+        <div class="gallery-item-placeholder">📸<br>Photo à venir</div>
+      </div>
+      <div class="gallery-item" style="background:var(--g100);">
+        <div class="gallery-item-placeholder">📸<br>Photo à venir</div>
+      </div>
+      <div class="gallery-item" style="background:var(--g50);">
+        <div class="gallery-item-placeholder">📸<br>Photo à venir</div>
+      </div>
+      <div class="gallery-item" style="background:var(--g100);">
+        <div class="gallery-item-placeholder">📸<br>Photo à venir</div>
+      </div>
+    </div>
+    <div class="wip-banner" style="margin-top:28px;max-width:100%;">
+      <div class="wip-icon">⏳</div>
+      <div>
+        <div class="wip-title">Galerie en cours de remplissage</div>
+        <div class="wip-desc">Les photos seront intégrées lors de la finalisation du site, après validation avec l'équipe de l'association. Mise en ligne prévue : 30 avril 2026.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DON -->
+<section class="donation" id="don">
+  <div class="container">
+    <div class="donation-box">
+      <h2 class="donation-box-title">Soutenez notre mission</h2>
+      <p class="donation-box-ar">ادعم مهمتنا · دعم الأطفال الأيتام</p>
+      <p class="donation-box-sub">Chaque don, même modeste, contribue directement à améliorer le quotidien des enfants que nous accueillons. Votre solidarité fait la différence.</p>
+      <a href="#contact" class="btn-donate">💚 Faire un don</a>
+      <p style="font-size:12px;color:rgba(255,255,255,0.4);margin-top:20px;position:relative;">Système de paiement en ligne — intégration en cours</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="section-tag">Nous rejoindre</div>
+    <h2 class="section-title">Contactez-nous</h2>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <p style="font-size:15px;color:var(--gray6);line-height:1.7;margin-bottom:8px;">Vous souhaitez faire un don, devenir bénévole ou simplement en savoir plus sur notre association ? N'hésitez pas à nous écrire.</p>
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div>
+            <div class="contact-label">Adresse</div>
+            <div class="contact-val">Salé, Maroc</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">✉️</div>
+          <div>
+            <div class="contact-label">Email</div>
+            <div class="contact-val">contact@aloukhowa.ma</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📱</div>
+          <div>
+            <div class="contact-label">Téléphone</div>
+            <div class="contact-val">+212 6XX XX XX XX</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">🕐</div>
+          <div>
+            <div class="contact-label">Horaires</div>
+            <div class="contact-val">Lun–Ven · 9h00 – 17h00</div>
+          </div>
+        </div>
+      </div>
+      <form class="contact-form" onsubmit="return false;">
+        <input type="text" placeholder="Votre nom complet" />
+        <input type="email" placeholder="Votre adresse email" />
+        <input type="text" placeholder="Objet du message" />
+        <textarea placeholder="Votre message…"></textarea>
+        <button type="submit">Envoyer le message →</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="footer-logo">Al Oukhowa</div>
+        <div class="footer-logo-ar">الأخوة</div>
+        <p style="font-size:13px;margin-top:10px;max-width:280px;line-height:1.6;">Association de solidarité dédiée aux enfants orphelins et aux actions humanitaires à Salé, Maroc.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#about">L'association</a>
+        <a href="#missions">Missions</a>
+        <a href="#don">Faire un don</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Association Al Oukhowa · Salé, Maroc</span>
+      <span class="footer-credit">Design & développement : Adam Mechakra — Mission solidaire EMLV 2026</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
