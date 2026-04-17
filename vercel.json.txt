@@ -1,0 +1,5 @@
+{
+  "rewrites": [
+    { "source": "/", "destination": "/Al_Oukhowa_Site_Web.html" }
+  ]
+}
